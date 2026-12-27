@@ -44,8 +44,9 @@ must pass the hidden-state and KV comparisons before replay. This moves
 capture time and device memory use to startup.
 
 For a lone initial text prompt of 130–160 tokens, one shared block leaves
-2–32 tokens. If only the full prompt has a qualified graph, the scheduler
-limits this lookup to zero cached tokens. The full prefill writes fresh KV
+2–32 tokens. Thinker graphs require a prefill without a cache hit. When
+the full prompt has a qualified graph, the scheduler limits this lookup
+to zero cached tokens. The full prefill writes fresh KV
 and later requests can reuse it. A one-token tail, a batch with other
 requests, an unqualified length or a longer prompt keeps the normal cache
 lookup. Set `minicpmo_prefer_prefill_graph: false` to retain prefix caching

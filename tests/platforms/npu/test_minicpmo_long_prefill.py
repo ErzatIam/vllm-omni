@@ -238,11 +238,12 @@ def test_thinker_sets_yarn_offset_above_native_context(monkeypatch):
     [
         (129, {129}, False, False),
         (130, {130}, False, True),
-        (140, {140, 12}, False, False),
+        (140, set(prefill_graph.THINKER_PREFILL_LENGTHS), False, True),
         (160, {160}, False, True),
         (140, {141}, False, False),
         (140, {140}, True, False),
-        (258, {258}, False, False),
+        (161, set(prefill_graph.THINKER_PREFILL_LENGTHS), False, False),
+        (258, set(prefill_graph.THINKER_PREFILL_LENGTHS), False, False),
     ],
 )
 def test_prefer_full_prefill_only_for_qualified_single_page_hits(size, passed, disabled, expected):

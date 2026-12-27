@@ -42,6 +42,5 @@ class MiniCPMONPUARWorker(NPUARWorker):
         return (
             block_size + 1 < size < 2 * block_size
             and size in passed
-            and size - block_size not in passed
             and not getattr(runner, "_exact_prefill_disabled", False)
         )
